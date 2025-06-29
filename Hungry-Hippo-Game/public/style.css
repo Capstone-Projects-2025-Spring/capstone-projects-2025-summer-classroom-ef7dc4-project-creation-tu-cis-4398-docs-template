@@ -1,0 +1,241 @@
+body {
+    margin: 0;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #000000; 
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+#app {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.spritePosition {
+    margin: 10px 0 0 10px;
+    font-size: 0.8em;
+}
+
+.button {
+    width: 140px;
+    margin: 10px;
+    padding: 10px;
+    background-color: #000000;
+    color: rgba(255, 255, 255, 0.87);
+    border: 1px solid rgba(255, 255, 255, 0.87);
+    cursor: pointer;
+    transition: all 0.3s;
+
+    &:hover {
+        border: 1px solid #0ec3c9;
+        color: #0ec3c9;
+    }
+
+    &:active {
+        background-color: #0ec3c9;
+    }
+
+    /* Disabled styles */
+    &:disabled {
+        cursor: not-allowed;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: rgba(255, 255, 255, 0.3);
+    }
+}
+
+
+h1 {
+  font-size: 2.25rem;
+  font-weight: bold;
+  text-align: center;
+  color: #0ea5e9;
+  margin-bottom: 2rem;
+}
+
+/***** AAC Interface *****/
+
+/* Main container for the AAC interface */
+.aac-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* AAC Device */
+.aac-device {
+  background-color: #9fddc5;
+  padding: 2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  width: 100%;
+  max-width: 28rem;
+}
+
+/* Container for the selected food text */
+.aac-foods {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: #f0f9ff; 
+  border-radius: 0.75rem;
+  text-align: center;
+  min-height: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Text style for "You selected: FoodName */
+.aac-selected-food {
+  font-size: 1.5rem;
+  color: #0369a1;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+
+/* Small image displayed next to the "You selected" text */
+.aac-selected-food-image-display {
+  height: 3rem;
+  width: 3rem;
+}
+
+/* Instruction Text */
+.aac-instruction {
+  font-size: 1.25rem;
+  color: #1e40af;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+
+/* Food & Category layout */
+.aac-grid {
+  grid-template-columns: repeat(3, 1fr);
+  display: grid;
+  gap: 1rem;
+}
+
+.aac-back-button:hover {
+  background-color: #475569;
+}
+
+/* Food buttons */
+.aac-food-button {
+  padding: 0.5rem; 
+  background-color: #0ea5e9;
+  color: white;
+  border-radius: 0.75rem;
+  font-size: 1.3rem; 
+  font-weight: 600;
+  transition: background-color 0.15s ease-in-out, transform 0.1s ease-in-out;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  min-height: 8rem; 
+  text-align: center;
+  touch-action: manipulation;
+}
+
+.aac-food-button:hover {
+  background-color: #0369a1;
+}
+
+.aac-food-button:active {
+  background-color: #0284c7;
+  transform: translateY(1px);
+}
+
+/* Category buttons extending food buttons*/
+.aac-category-button {
+  background-color: #f97316;
+}
+
+.aac-category-button:hover {
+  background-color: #9e4616;
+}
+
+/* Image within the button */
+.aac-food-image { 
+  max-width: 80%; 
+  max-height: 4.5rem; 
+  object-fit: contain; 
+  margin-bottom: 0.25rem; 
+}
+
+/* Button when it's selected */
+.aac-food-button.aac-food-selected { 
+  outline: 3px solid #e6c611;
+  background-color: #0284c7;
+}
+
+.aac-food-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none; 
+}
+
+.aac-food-button:disabled:hover {
+  background-color: #0ea5e9; 
+}
+
+/***** End of AAC Interface Styles *****/
+
+/* Container around the Phaser game and the indicator */
+.game-container {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#game-container {
+    width: 100%;
+    height: 100%;
+}
+
+/* Indicator box */
+.current-food-indicator {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.87);
+    border-radius: 0.75rem;
+    text-align: center;
+    width: 220px;
+    background-color: #1e293b;
+    z-index: 10; /* On top of game canvas */
+}
+
+/* Image inside indicator */
+.current-food-image {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+/* Food name text */
+.current-food-name {
+    margin-top: 0.5rem;
+    font-size: 1.25rem;
+    color: #0ea5e9;
+    font-weight: 600;
+}
+
+/* Placeholder text when no food is selected */
+.current-food-placeholder {
+    font-size: 1rem;
+    color: #94a3b8;
+}

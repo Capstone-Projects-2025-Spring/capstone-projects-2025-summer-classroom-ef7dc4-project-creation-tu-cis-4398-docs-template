@@ -1,0 +1,24 @@
+{
+  "sessions": {
+    "ABCDE": [
+      {
+        "userId": "User630",
+        "role": "Hippo Player"
+      },
+      {
+        "userId": "User642",
+        "role": "Hippo Player"
+      },
+      {
+        "userId": "User808",
+        "role": "AAC User"
+      }
+    ],
+    "95K7O": [
+      {
+        "userId": "User183",
+        "role": "Hippo Player"
+      }
+    ]
+  }
+}
