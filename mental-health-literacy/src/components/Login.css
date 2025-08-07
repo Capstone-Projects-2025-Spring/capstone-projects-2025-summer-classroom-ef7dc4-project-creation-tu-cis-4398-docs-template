@@ -1,0 +1,10 @@
+#root {
+  position: relative;
+  place-items: center;
+  justify-content: center;
+}
+.login-form {
+  margin: 1rem;
+  padding: 1.5rem;
+  max-width: 100%;
+}
